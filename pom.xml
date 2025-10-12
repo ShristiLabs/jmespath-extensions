@@ -142,6 +142,7 @@
                 <configuration>
                     <publishingServerId>central</publishingServerId>
                     <autoPublish>true</autoPublish>
+                    <skipPublishing>${skipCentralPublishing}</skipPublishing>
                 </configuration>
             </plugin>
             <plugin>

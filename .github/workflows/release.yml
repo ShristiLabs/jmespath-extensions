@@ -154,7 +154,7 @@ jobs:
           EOF
 
       - name: Publish to GitHub Packages
-        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true -Dcentral-publishing.phase=none
+        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true -DskipCentralPublishing=true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -178,9 +178,19 @@ jobs:
           server-password: MAVEN_PASSWORD
 
       - name: Import GPG key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
         run: |
-          echo "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --batch --import
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
           gpg --list-secret-keys --keyid-format LONG
+          
+      - name: Configure GPG
+        run: |
+          echo "use-agent" >> ~/.gnupg/gpg.conf
+          echo "pinentry-mode loopback" >> ~/.gnupg/gpg.conf
+          echo "allow-loopback-pinentry" >> ~/.gnupg/gpg-agent.conf
+          gpgconf --kill gpg-agent
+          gpgconf --launch gpg-agent
 
       - name: Set version
         run: |
@@ -189,10 +199,11 @@ jobs:
           echo "RELEASE_VERSION=$VERSION" >> $GITHUB_ENV
 
       - name: Publish to Maven Central
-        run: mvn clean deploy -P release -DskipTests -B -Dgpg.passphrase="${{ secrets.GPG_PASSPHRASE }}"
+        run: mvn clean deploy -DskipTests -B
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   create-release:
     name: Create GitHub Release
