@@ -154,7 +154,7 @@ jobs:
           EOF
 
       - name: Publish to GitHub Packages
-        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true
+        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true -DskipNexusStagingDeployMojo=true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
