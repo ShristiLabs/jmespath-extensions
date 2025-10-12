@@ -62,14 +62,11 @@ jobs:
       - name: Run SpotBugs
         run: mvn spotbugs:check -B -Dspotbugs.skip=false
 
-      - name: Run tests with JaCoCo
-        run: mvn clean test -B
+      - name: Run tests and check coverage
+        run: mvn clean verify -B -Dgpg.skip=true -Dspotbugs.skip=true
 
       - name: Generate JaCoCo report
         run: mvn jacoco:report -B
-
-      - name: Check code coverage
-        run: mvn jacoco:check -B
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
