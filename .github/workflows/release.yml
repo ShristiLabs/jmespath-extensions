@@ -139,7 +139,7 @@ jobs:
           EOF
 
       - name: Publish to GitHub Packages
-        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true -DskipCentralPublishing=true --settings .github/settings-github.xml
+        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true -DskipPublishing=true -DskipCentralPublishing=true --settings .github/settings-github.xml
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -183,7 +183,7 @@ jobs:
           echo "RELEASE_VERSION=$VERSION" >> $GITHUB_ENV
 
       - name: Publish to Maven Central
-        run: mvn clean deploy -DskipTests -B --settings .github/settings-central.xml
+        run: mvn clean deploy -DskipTests -Dspotbugs.skip=true -B --settings .github/settings-central.xml
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
