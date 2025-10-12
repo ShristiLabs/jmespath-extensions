@@ -178,7 +178,11 @@ jobs:
 
       - name: Set version
         run: |
-          VERSION=${GITHUB_REF#refs/tags/v}
+          if [ "${{ github.event_name }}" = "push" ]; then
+            VERSION=${GITHUB_REF#refs/tags/v}
+          else
+            VERSION=${{ github.event.inputs.version }}
+          fi
           mvn versions:set -DnewVersion=$VERSION -B
           echo "RELEASE_VERSION=$VERSION" >> $GITHUB_ENV
 
