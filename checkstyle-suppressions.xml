@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+    <!-- Suppress checks for test files -->
+    <suppress checks="JavadocMethod" files=".*Test\.java"/>
+    <suppress checks="JavadocType" files=".*Test\.java"/>
+    <suppress checks="JavadocVariable" files=".*Test\.java"/>
+    <suppress checks="MagicNumber" files=".*Test\.java"/>
+    
+    <!-- Suppress checks for benchmark files -->
+    <suppress checks="JavadocMethod" files=".*Benchmark\.java"/>
+    <suppress checks="JavadocType" files=".*Benchmark\.java"/>
+    <suppress checks="MagicNumber" files=".*Benchmark\.java"/>
+    
+    <!-- Suppress line length for performance test output -->
+    <suppress checks="LineLength" files="PerformanceTest\.java"/>
+    
+    <!-- Allow catching Exception in date functions for robust error handling -->
+    <suppress checks="IllegalCatch" files=".*date.*Function\.java"/>
+    
+    <!-- Allow single-line if statements in sort comparisons -->
+    <suppress checks="NeedBraces" files="SortByFunction\.java"/>
+    
+    <!-- Allow utility class without private constructor (used by library) -->
+    <suppress checks="HideUtilityClassConstructor" files="RegexUtil\.java"/>
+    
+    <!-- Allow long lines in error messages -->
+    <suppress checks="LineLength" files=".*date.*Function\.java"/>
+</suppressions>

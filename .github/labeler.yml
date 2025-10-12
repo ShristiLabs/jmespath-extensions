@@ -1,0 +1,117 @@
+# Automatic PR labeler configuration
+# Add labels to PRs based on the files that are changed
+
+# Documentation changes
+documentation:
+  - changed-files:
+    - any-glob-to-any-file: 
+      - '**/*.md'
+      - 'docs/**/*'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/PULL_REQUEST_TEMPLATE.md'
+
+# Source code changes
+code:
+  - changed-files:
+    - any-glob-to-any-file: 
+      - 'src/main/java/**/*.java'
+
+# Test changes
+tests:
+  - changed-files:
+    - any-glob-to-any-file: 
+      - 'src/test/java/**/*.java'
+
+# Build configuration
+build:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'pom.xml'
+      - '.mvn/**'
+      - '**/pom.xml'
+
+# CI/CD changes
+ci-cd:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.github/workflows/**'
+      - '.github/actions/**'
+
+# Dependencies
+dependencies:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'pom.xml'
+      - '.github/dependabot.yml'
+
+# String functions
+string-functions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/function/string/**'
+      - 'src/test/java/com/shristilabs/jmespath/StringFunctionsTest.java'
+
+# Math functions
+math-functions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/function/math/**'
+      - 'src/test/java/com/shristilabs/jmespath/MathFunctionsTest.java'
+
+# Date functions
+date-functions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/function/date/**'
+      - 'src/test/java/com/shristilabs/jmespath/DateFunctionsTest.java'
+
+# Regex functions
+regex-functions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/function/regex/**'
+      - 'src/test/java/com/shristilabs/jmespath/RegexFunctionsTest.java'
+
+# Filter functions
+filter-functions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/function/filter/**'
+      - 'src/test/java/com/shristilabs/jmespath/FilterFunctionsTest.java'
+
+# Group functions
+group-functions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/function/group/**'
+      - 'src/test/java/com/shristilabs/jmespath/GroupFunctionsTest.java'
+
+# Performance
+performance:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/test/java/com/shristilabs/jmespath/*Performance*.java'
+      - 'src/test/java/benchmark/**'
+      - 'BENCHMARK_RESULTS.md'
+
+# Security
+security:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'SECURITY.md'
+      - '.github/workflows/*security*.yml'
+      - '.github/dependabot.yml'
+
+# GitHub configuration
+github-config:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.github/**'
+      - '!.github/workflows/**'
+
+# Breaking changes (based on major version changes in pom.xml)
+breaking-change:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/main/java/com/shristilabs/jmespath/JmesPathExtensions.java'
+      - 'src/main/java/com/shristilabs/jmespath/function/JmesPathFunctionRegistry.java'
