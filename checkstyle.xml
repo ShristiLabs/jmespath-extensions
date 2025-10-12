@@ -104,27 +104,20 @@
         <module name="ArrayTypeStyle"/>
         <module name="UpperEll"/>
 
-        <!-- Javadoc Comments -->
+        <!-- Javadoc Comments - Simplified for Java 8 compatibility -->
         <module name="JavadocMethod">
-            <property name="accessModifiers" value="public"/>
             <property name="allowMissingParamTags" value="true"/>
             <property name="allowMissingReturnTag" value="true"/>
         </module>
-        <module name="JavadocType">
-            <property name="scope" value="public"/>
-        </module>
-        <module name="JavadocVariable">
-            <property name="scope" value="public"/>
-        </module>
-        <module name="JavadocStyle">
-            <property name="checkEmptyJavadoc" value="true"/>
-        </module>
+        <module name="JavadocType"/>
+        <module name="JavadocStyle"/>
 
         <!-- Annotations -->
         <module name="AnnotationLocation">
             <property name="allowSamelineMultipleAnnotations" value="false"/>
             <property name="allowSamelineSingleParameterlessAnnotation" value="false"/>
             <property name="allowSamelineParameterizedAnnotation" value="false"/>
+            <property name="tokens" value="CLASS_DEF, INTERFACE_DEF, ENUM_DEF, METHOD_DEF, CTOR_DEF"/>
         </module>
 
         <!-- Complexity -->

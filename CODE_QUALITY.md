@@ -13,7 +13,8 @@ The project uses three main code quality tools:
 
 ### 1. Checkstyle
 
-**Version**: 10.12.4  
+**Version**: 8.45.1 (Java 8 compatible)  
+**Maven Plugin**: 3.1.2  
 **Configuration File**: `checkstyle.xml`  
 **Suppressions**: `checkstyle-suppressions.xml`
 
@@ -48,7 +49,8 @@ mvn checkstyle:checkstyle
 
 ### 2. SpotBugs
 
-**Version**: 4.8.1  
+**Version**: 4.7.3 (Java 8 compatible)  
+**Maven Plugin**: 4.7.3.6  
 **Configuration File**: `spotbugs-exclude.xml`
 
 #### Analysis Settings

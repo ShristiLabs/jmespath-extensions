@@ -46,10 +46,10 @@
         <nexus-staging-maven-plugin.version>1.6.8</nexus-staging-maven-plugin.version>
         
         <!-- Code quality plugin versions -->
-        <checkstyle.version>10.12.4</checkstyle.version>
-        <maven-checkstyle-plugin.version>3.3.1</maven-checkstyle-plugin.version>
-        <spotbugs-maven-plugin.version>4.8.1.0</spotbugs-maven-plugin.version>
-        <spotbugs.version>4.8.1</spotbugs.version>
+        <checkstyle.version>8.45.1</checkstyle.version>
+        <maven-checkstyle-plugin.version>3.1.2</maven-checkstyle-plugin.version>
+        <spotbugs-maven-plugin.version>4.7.3.6</spotbugs-maven-plugin.version>
+        <spotbugs.version>4.7.3</spotbugs.version>
         <jacoco-maven-plugin.version>0.8.11</jacoco-maven-plugin.version>
         
         <!-- Code coverage thresholds -->
