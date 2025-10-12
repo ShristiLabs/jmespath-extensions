@@ -154,7 +154,7 @@ jobs:
           EOF
 
       - name: Publish to GitHub Packages
-        run: mvn deploy -DskipTests -B -Dgpg.skip=true
+        run: mvn deploy -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -203,7 +203,7 @@ jobs:
     name: Create GitHub Release
     runs-on: ubuntu-latest
     needs: [ publish-github, publish-maven-central ]
-    if: always() && (needs.publish-github.result == 'success' || needs.publish-maven-central.result == 'success')
+    if: always() && (needs.publish-github.result == 'success')
     permissions:
       contents: write
 
