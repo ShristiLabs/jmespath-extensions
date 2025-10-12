@@ -1,0 +1,54 @@
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 1 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 1 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] 
+[INFO] --------------< com.example.jmespath:jmespath-extensions >--------------
+[INFO] Building JMESPath Extensions 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jmespath-extensions ---
+[INFO] Deleting /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jmespath-extensions ---
+[INFO] skip non existing resourceDirectory /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ jmespath-extensions ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 40 source files to /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/target/classes
+[INFO] /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/src/main/java/com/shristilabs/jmespath/function/group/CountByFunction.java: Some input files use or override a deprecated API.
+[INFO] /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/src/main/java/com/shristilabs/jmespath/function/group/CountByFunction.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jmespath-extensions ---
+[INFO] skip non existing resourceDirectory /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ jmespath-extensions ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 12 source files to /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/src/test/java/com/shristilabs/jmespath/PerformanceTest.java:[204,9] cannot find symbol
+  symbol:   class var
+  location: class com.shristilabs.jmespath.PerformanceTest
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.911 s
+[INFO] Finished at: 2025-10-12T04:52:54-04:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:testCompile (default-testCompile) on project jmespath-extensions: Compilation failure
+[ERROR] /Users/harikiranbavineni/CascadeProjects/windsurf-project-5/src/test/java/com/shristilabs/jmespath/PerformanceTest.java:[204,9] cannot find symbol
+[ERROR]   symbol:   class var
+[ERROR]   location: class com.shristilabs.jmespath.PerformanceTest
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
