@@ -26,11 +26,8 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Build with Maven
-        run: mvn clean compile -B
-
-      - name: Run tests
-        run: mvn test -B
+      - name: Build and test
+        run: mvn clean test -B -Dgpg.skip=true -Dspotbugs.skip=true
 
       - name: Generate test report
         if: always()
@@ -59,14 +56,20 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Check code style
-        run: mvn checkstyle:check -B || true
+      - name: Run Checkstyle
+        run: mvn checkstyle:check -B
 
       - name: Run SpotBugs
-        run: mvn spotbugs:check -B || true
+        run: mvn spotbugs:check -B -Dspotbugs.skip=false
 
-      - name: Generate coverage report
-        run: mvn clean test jacoco:report -B
+      - name: Run tests with JaCoCo
+        run: mvn clean test -B
+
+      - name: Generate JaCoCo report
+        run: mvn jacoco:report -B
+
+      - name: Check code coverage
+        run: mvn jacoco:check -B
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
@@ -102,13 +105,12 @@ jobs:
           cache: 'maven'
 
       - name: Build package
-        run: mvn clean package -DskipTests -B
+        run: mvn package -DskipTests -B -Dgpg.skip=true -Dspotbugs.skip=true
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: jmespath-extensions-jar
-          path: target/*.jar
           retention-days: 7
 
   dependency-check:
